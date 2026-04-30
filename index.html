@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bioclasificador Pro - Séptimo Grado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="nav-info">
+            <span id="lesson-part">Introducción</span>
+            <span id="timer">Tiempo sugerido: 60 min</span>
+        </div>
+    </header>
+
+    <main id="app-content">
+        <!-- Diapositiva 1: Portada y Objetivos -->
+        <section class="slide active" id="slide-1">
+            <h1>Clasificación de los Seres Vivos</h1>
+            <p class="pedagogic-note">Objetivo: Comprender los criterios taxonómicos para organizar la biodiversidad.</p>
+            <div class="hero-image">🌿🔬</div>
+            <button class="btn-main" onclick="nextSlide()">Iniciar Clase</button>
+        </section>
+
+        <!-- Diapositiva 2: Criterios Taxonómicos (Conceptualización) -->
+        <section class="slide" id="slide-2">
+            <h2>Las 3 Llaves Taxonómicas</h2>
+            <div class="grid-container">
+                <article class="info-card">
+                    <h3>1. Tipo Celular</h3>
+                    <p><strong>Procariota:</strong> Sin núcleo (Bacterias).<br><strong>Eucariota:</strong> Con núcleo definido.</p>
+                </article>
+                <article class="info-card">
+                    <h3>2. Organización</h3>
+                    <p><strong>Unicelular:</strong> Una sola célula.<br><strong>Pluricelular:</strong> Millones de células especializadas.</p>
+                </article>
+                <article class="info-card">
+                    <h3>3. Nutrición</h3>
+                    <p><strong>Autótrofa:</strong> Producen su alimento (Fotosíntesis).<br><strong>Heterótrofa:</strong> Consumen otros seres.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Diapositiva 3: Los 5 Reinos (Detalle Pedagógico) -->
+        <section class="slide" id="slide-3">
+            <h2>Los Reinos de la Naturaleza</h2>
+            <div class="table-container">
+                <table border="1">
+                    <thead>
+                        <tr>
+                            <th>Reino</th>
+                            <th>Célula</th>
+                            <th>Nutrición</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Monera</td><td>Procariota</td><td>Ambos</td><td>Bacterias</td></tr>
+                        <tr><td>Protista</td><td>Eucariota</td><td>Ambos</td><td>Amebas</td></tr>
+                        <tr><td>Fungi</td><td>Eucariota</td><td>Heterótrofa</td><td>Hongos</td></tr>
+                        <tr><td>Plantae</td><td>Eucariota</td><td>Autótrofa</td><td>Pinos</td></tr>
+                        <tr><td>Animalia</td><td>Eucariota</td><td>Heterótrofa</td><td>Mamíferos</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Diapositiva 4: Dinámica Interactiva -->
+        <section class="slide" id="slide-4">
+            <h2>Dinámica: El Gran Sorteo</h2>
+            <p>Arrastra el organismo al reino que le corresponde según sus características.</p>
+            <div class="drag-game">
+                <div class="drop-zones">
+                    <div class="zone" data-reino="plantae" ondrop="drop(event)" ondragover="allowDrop(event)">Plantae</div>
+                    <div class="zone" data-reino="animalia" ondrop="drop(event)" ondragover="allowDrop(event)">Animalia</div>
+                    <div class="zone" data-reino="monera" ondrop="drop(event)" ondragover="allowDrop(event)">Monera</div>
+                </div>
+                <div class="items">
+                    <div class="drag-item" draggable="true" ondragstart="drag(event)" id="org1" data-target="plantae">Girasol</div>
+                    <div class="drag-item" draggable="true" ondragstart="drag(event)" id="org2" data-target="animalia">Jaguar</div>
+                    <div class="drag-item" draggable="true" ondragstart="drag(event)" id="org3" data-target="monera">E. coli</div>
+                </div>
+            </div>
+            <p id="gameFeedback" class="feedback"></p>
+        </section>
+
+        <!-- Diapositiva 5: Autoevaluación Final -->
+        <section class="slide" id="slide-5">
+            <h2>Comprueba lo aprendido</h2>
+            <form id="quizForm" onsubmit="evaluateQuiz(event)">
+                <div class="quiz-item">
+                    <label for="q1">1. ¿Qué reino tiene células procariotas?</label>
+                    <select id="q1" required>
+                        <option value="">Selecciona...</option>
+                        <option value="monera">Monera</option>
+                        <option value="animal">Animalia</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-main">Finalizar Clase</button>
+            </form>
+            <div id="quizResult" class="result-box"></div>
+        </section>
+    </main>
+
+    <footer class="controls">
+        <button onclick="prevSlide()" class="btn-nav" id="prevBtn">Anterior</button>
+        <button onclick="nextSlide()" class="btn-nav" id="nextBtn">Siguiente</button>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
